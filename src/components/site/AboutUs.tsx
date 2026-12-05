@@ -11,7 +11,7 @@ import storefront from "@/assets/frenteaboutus.webp";
 // do Luiz e reformulação pro mercado gamer). Texto completo é grande demais
 // pra seção; aqui fica só a versão condensada.
 
-const STORE_ADDRESS = "R. Mal. Floriano, 205 - Centro, Bento Gonçalves - RS, 95700-110";
+const STORE_ADDRESS = "Rua Mal. Floriano, 205 - Centro, Bento Gonçalves - RS, 95700-110";
 const MAPS_QUERY = `All Frames Technology, ${STORE_ADDRESS}`;
 const MAPS_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&output=embed`;
 const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`;
