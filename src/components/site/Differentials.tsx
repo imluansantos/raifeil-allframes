@@ -184,7 +184,7 @@ export function Differentials() {
 
       <div className="mx-auto max-w-[1600px] px-6 lg:px-14">
         <div className="max-w-xl text-veil">
-          <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`} style={{ animationDelay: "0ms" }}>
+          <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`} style={{ animationDelay: "0ms" }}>
             <span
               className="h-3 w-px origin-top bg-foreground"
               style={visible ? { animation: "pdDrawLine 0.6s 0.2s cubic-bezier(0.16,1,0.3,1) both" } : undefined}
@@ -192,13 +192,13 @@ export function Differentials() {
             <span className="eyebrow">{t("eyebrow")}</span>
           </div>
           <h2
-            className={`display mt-4 max-w-[16ch] text-3xl text-foreground md:text-5xl ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display mt-4 max-w-[16ch] text-3xl text-foreground md:text-5xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("title")}
           </h2>
           <p
-            className={`mt-4 max-w-md text-[13.5px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`mt-4 max-w-md text-[13.5px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "140ms" }}
           >
             {t("subtitle")}
@@ -209,7 +209,7 @@ export function Differentials() {
             diferencial. Porte fiel do componente enviado pelo cliente —
             https://21st.dev/@efferd/components/grid-feature-cards */}
         <div
-          className={`mt-10 overflow-hidden rounded-2xl border border-dashed border-border md:mt-12 ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-10 overflow-hidden rounded-2xl border border-dashed border-border md:mt-12 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "180ms" }}
         >
           <div className="grid grid-cols-1 sm:grid-cols-3">

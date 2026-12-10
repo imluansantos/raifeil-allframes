@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { WHATSAPP_URL } from "@/data/site";
+import { Instagram } from "lucide-react";
+import { INSTAGRAM, INSTAGRAM_URL } from "@/data/site";
+import { isNatalActive, natalWhatsappUrl } from "@/lib/natal";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -9,7 +11,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-// Botão fixo de WhatsApp, no canto inferior direito, visível em qualquer
+// Botões fixos de WhatsApp (e, logo acima, Instagram), no canto inferior direito, visível em qualquer
 // página e a qualquer altura de scroll — pedido do cliente, no mesmo
 // espírito do que existe em sites de pousada/hospedagem (ex.:
 // pousadabellavista.com.br). Fica fora do <Outlet/> (dentro do RootShell,
@@ -17,17 +19,40 @@ function WhatsAppIcon({ className }: { className?: string }) {
 // 404 e de erro, não só nas rotas normais.
 export function FloatingWhatsApp() {
   const { t } = useTranslation("header");
+  // durante a campanha de Natal a conversa já abre citando a promoção.
+  const href = natalWhatsappUrl(isNatalActive());
 
   return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={t("talkToUs")}
-      title={t("talkToUs")}
-      className="fixed right-5 bottom-5 z-[60] flex size-14 items-center justify-center rounded-full bg-[#1FAE54] text-white shadow-[0_10px_32px_-8px] shadow-black/50 transition-transform duration-300 hover:scale-[1.08] active:scale-95 md:right-6 md:bottom-6"
-    >
-      <WhatsAppIcon className="size-7" />
-    </a>
+    <>
+      {/* Instagram — um pouco menor, empilhado logo acima do WhatsApp e
+          centralizado com ele (mesmo eixo vertical: 56px do WhatsApp vs
+          44px deste → 6px a mais de margem à direita). Cores do gradiente
+          oficial do Instagram. */}
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Instagram ${INSTAGRAM}`}
+        title={`Instagram ${INSTAGRAM}`}
+        className="fixed right-[26px] bottom-[86px] z-[60] flex size-11 items-center justify-center rounded-full text-white shadow-[0_10px_28px_-8px] shadow-black/50 transition-transform duration-300 hover:scale-[1.08] active:scale-95 md:right-[30px] md:bottom-[92px]"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)",
+        }}
+      >
+        <Instagram className="size-[22px]" strokeWidth={2} />
+      </a>
+
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={t("talkToUs")}
+        title={t("talkToUs")}
+        className="fixed right-5 bottom-5 z-[60] flex size-14 items-center justify-center rounded-full bg-[#1FAE54] text-white shadow-[0_10px_32px_-8px] shadow-black/50 transition-transform duration-300 hover:scale-[1.08] active:scale-95 md:right-6 md:bottom-6"
+      >
+        <WhatsAppIcon className="size-7" />
+      </a>
+    </>
   );
 }

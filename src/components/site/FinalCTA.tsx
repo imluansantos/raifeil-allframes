@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, BadgeCheck, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { INSTAGRAM_URL, PHONE_DISPLAY, WHATSAPP_URL } from "@/data/site";
+import { INSTAGRAM_URL, PHONE_DISPLAY } from "@/data/site";
 import { SectionFade } from "@/components/site/SectionFade";
+import { NATAL, isNatalActive, natalWhatsappUrl } from "@/lib/natal";
+import { SnowCap } from "@/components/site/natal/SnowCap";
 
 // lucide-react não tem ícone de WhatsApp — mesmo caso resolvido em
 // Header.tsx/Footer.tsx: SVG do glifo oficial, cor única via currentColor.
@@ -81,7 +83,12 @@ function WhatsAppIcon({ className }: { className?: string }) {
  * ========================================================================= */
 
 export function FinalCTA() {
-  const { t } = useTranslation("finalcta");
+  const { t: tBase } = useTranslation("finalcta");
+  // Campanha de Natal (src/lib/natal.ts): mesma estrutura, copy da promoção
+  // (natal.json → finalcta). Desligada, volta pro finalcta.json de sempre.
+  const natalOn = isNatalActive();
+  const t = (key: Exclude<keyof typeof NATAL.finalcta, "rotatingWords">): string =>
+    natalOn ? NATAL.finalcta[key] : tBase(key);
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
@@ -90,7 +97,9 @@ export function FinalCTA() {
   // `rotatingWords` vem de finalcta.json — cada idioma define suas próprias
   // palavras/pontuação (ver comentário do template mais abaixo, perto do
   // <h2>, sobre por que a ordem das palavras muda por idioma).
-  const rotatingWords = t("rotatingWords", { returnObjects: true }) as string[];
+  const rotatingWords = natalOn
+    ? NATAL.finalcta.rotatingWords
+    : (tBase("rotatingWords", { returnObjects: true }) as string[]);
 
   // Guarda o índice anterior só depois que a troca já foi renderizada —
   // durante a própria troca, a ref ainda aponta pra palavra que está
@@ -173,6 +182,10 @@ export function FinalCTA() {
       {/* degradê de emenda com a seção anterior */}
       <SectionFade side="top" />
 
+      {/* Campanha de Natal: fio de neve de ponta a ponta marcando a divisa
+          com o FAQ, logo acima do selo. */}
+      {natalOn && <SnowCap variant="line" className="absolute inset-x-0 top-0 z-10" />}
+
       {/* camada 1 — linhas fluidas (Componente 2 / Background Paths) */}
       <svg
         aria-hidden
@@ -215,7 +228,7 @@ export function FinalCTA() {
 
       <div className="relative z-10 mx-auto max-w-2xl">
         <span
-          className={`group inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase backdrop-blur-sm ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`group inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-muted-foreground uppercase backdrop-blur-sm ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
         >
           {t("badge")}
           <ChevronRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -229,7 +242,7 @@ export function FinalCTA() {
             titleSuffix (texto depois da palavra, vazio quando não precisa) —
             ver src/i18n/locales/<idioma>/finalcta.json. */}
         <h2
-          className={`display text-veil mt-6 text-[clamp(2.25rem,9vw,4.5rem)] leading-[0.95] text-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`display text-veil mt-6 text-[clamp(2.25rem,9vw,4.5rem)] leading-[0.95] text-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "80ms" }}
         >
           {t("titleLine1")}
@@ -269,14 +282,14 @@ export function FinalCTA() {
         </h2>
 
         <p
-          className={`mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "160ms" }}
         >
           {t("subtitle")}
         </p>
 
         <div
-          className={`mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "240ms" }}
         >
           <a
@@ -293,7 +306,7 @@ export function FinalCTA() {
             />
           </a>
           <a
-            href={WHATSAPP_URL}
+            href={natalWhatsappUrl(natalOn)}
             target="_blank"
             rel="noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-black px-6 py-4 text-[12px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-neutral-900 sm:w-auto"
@@ -305,7 +318,7 @@ export function FinalCTA() {
 
         {/* selo de confiança — toque da Referência 1 (era eyebrow pill, aqui reaparece como selo pós-CTA) */}
         <div
-          className={`mt-5 inline-flex items-center gap-1.5 text-[12px] text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-5 inline-flex items-center gap-1.5 text-[12px] text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "300ms" }}
         >
           <BadgeCheck className="size-3.5" aria-hidden />

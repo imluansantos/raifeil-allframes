@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { WHATSAPP_URL, INSTAGRAM } from "@/data/site";
+import { ArrowUpRight, ChevronDown, Snowflake } from "lucide-react";
+import { INSTAGRAM } from "@/data/site";
+import { NATAL, isNatalActive, natalWhatsappUrl } from "@/lib/natal";
+import { ChristmasTapes } from "@/components/site/natal/ChristmasTapes";
 import { ShowcaseMarquee } from "@/components/site/ShowcaseMarquee";
 import { SiteTexture } from "@/components/site/SiteTexture";
 import { SectionFade } from "@/components/site/SectionFade";
@@ -16,6 +18,23 @@ export function Hero() {
   // subir uma foto ali, ela passa a ganhar prioridade — mesmo padrão já
   // usado pelas fotos da equipe em Team.tsx.
   const customBackground = t("backgroundImage", { defaultValue: "" });
+
+  // Campanha de Natal (src/lib/natal.ts): troca a copy do banner pela da
+  // promoção, liga as fitas "Ofertas de Natal" nos cantos e aponta o botão
+  // secundário pra seção de Ofertas. Desligada, tudo volta pro texto de
+  // sempre (hero.json).
+  const natalOn = isNatalActive();
+  const copy = natalOn
+    ? NATAL.hero
+    : {
+        headline1: t("headline1"),
+        headline2: t("headline2"),
+        headline3: t("headline3"),
+        subtitle: t("subtitle"),
+        ctaPrimary: t("ctaPrimary"),
+        ctaSecondary: t("nav:about"),
+      };
+  const secondaryTarget = natalOn ? "ofertas" : "sobre";
   return (
     <section id="top" className="relative overflow-hidden bg-background">
       {/* background padrão do site — grid técnico + grain. Só aparece
@@ -60,25 +79,43 @@ export function Hero() {
           <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background md:h-44" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-2xl px-6 pt-44 pb-24 text-center lg:px-14 lg:pt-64 lg:pb-40">
+        {/* fitas "Ofertas de Natal" cruzando os cantos (só na campanha) */}
+        {natalOn && <ChristmasTapes />}
+
+        <div
+          className={`relative z-10 mx-auto max-w-2xl px-6 pb-24 text-center lg:px-14 lg:pt-64 lg:pb-40 ${
+            // no celular as fitas de Natal ficam entre o header e o título
+            // (ChristmasTapes.tsx) — o título desce um pouco pra dar espaço.
+            natalOn ? "pt-[232px] sm:pt-44" : "pt-44"
+          }`}
+        >
+          {natalOn && (
+            <p
+              className="reveal-left mb-6 inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.16em] whitespace-nowrap text-white/80 uppercase sm:gap-2.5 sm:text-[11px] sm:tracking-[0.22em]"
+              style={{ animationDelay: "60ms" }}
+            >
+              <Snowflake className="size-3.5 text-white" aria-hidden />
+              {NATAL.hero.eyebrow}
+            </p>
+          )}
           <h1 className="display text-[clamp(1.75rem,9.5vw,3.25rem)] leading-[0.95] sm:text-[clamp(3rem,8vw,4.5rem)] lg:text-[clamp(3.25rem,5vw,4.75rem)]">
             <span
               className="reveal-left block text-white whitespace-nowrap"
               style={{ animationDelay: "140ms" }}
             >
-              {t("headline1")}
+              {copy.headline1}
             </span>
             <span
               className="reveal-left block text-white/45 whitespace-nowrap"
               style={{ animationDelay: "220ms" }}
             >
-              {t("headline2")}
+              {copy.headline2}
             </span>
             <span
               className="reveal-left block text-white whitespace-nowrap"
               style={{ animationDelay: "300ms" }}
             >
-              {t("headline3")}
+              {copy.headline3}
             </span>
           </h1>
 
@@ -86,7 +123,7 @@ export function Hero() {
             className="reveal-left mx-auto mt-8 max-w-lg text-[17px] leading-relaxed text-white/75 md:text-[19px]"
             style={{ animationDelay: "420ms" }}
           >
-            {t("subtitle")}
+            {copy.subtitle}
           </p>
 
           <div
@@ -94,12 +131,12 @@ export function Hero() {
             style={{ animationDelay: "500ms" }}
           >
             <a
-              href={WHATSAPP_URL}
+              href={natalWhatsappUrl(natalOn)}
               target="_blank"
               rel="noreferrer"
               className="group relative inline-flex w-full items-center justify-center gap-6 overflow-hidden rounded-full bg-white px-6 py-4 text-[12px] font-bold tracking-[0.14em] text-black uppercase shadow-[0_8px_40px_-8px] shadow-black/50 transition-all hover:shadow-black/60 sm:w-auto sm:justify-between"
             >
-              <span className="relative z-10">{t("ctaPrimary")}</span>
+              <span className="relative z-10">{copy.ctaPrimary}</span>
               <ArrowUpRight className="relative z-10 size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               <span
                 className="absolute inset-0 -translate-x-full bg-black/10 transition-transform duration-700 ease-out group-hover:translate-x-full"
@@ -107,16 +144,16 @@ export function Hero() {
               />
             </a>
             <a
-              href="#sobre"
+              href={`#${secondaryTarget}`}
               onClick={(e) => {
                 // evita o "#sobre" aparecendo na barra de endereço — mesmo
                 // padrão usado pelos links de âncora do Header/Footer.
                 e.preventDefault();
-                scrollToSection("sobre");
+                scrollToSection(secondaryTarget);
               }}
               className="text-[12px] font-semibold tracking-[0.14em] text-white/75 uppercase underline decoration-white/30 decoration-1 underline-offset-[6px] transition-colors hover:text-white"
             >
-              {t("nav:about")}
+              {copy.ctaSecondary}
             </a>
           </div>
         </div>

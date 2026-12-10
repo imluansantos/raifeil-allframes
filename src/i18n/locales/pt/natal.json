@@ -1,0 +1,224 @@
+{
+  "enabled": true,
+  "endsAt": "2026-12-31T23:59:59-03:00",
+  "whatsappMessage": "Olá! Vi a promoção de Natal no site da All Frames e quero aproveitar.",
+  "meta": {
+    "title": "Natal All Frames · Loja toda em promoção até 31/12",
+    "description": "Manutenção, limpeza, upgrades, montagem e produtos com condição especial de Natal na All Frames Technology, em Bento Gonçalves/RS. Válido até 31 de dezembro."
+  },
+  "bar": {
+    "label": "Natal All Frames",
+    "text": "Condição especial em toda a loja até 31/12",
+    "textShort": "Loja toda em promoção até 31/12",
+    "countdownPrefix": "Termina em",
+    "cta": "Ver ofertas"
+  },
+  "hero": {
+    "eyebrow": "Natal All Frames · até 31 de dezembro",
+    "headline1": "A loja toda",
+    "headline2": "em promoção",
+    "headline3": "neste Natal",
+    "subtitle": "Manutenção, limpeza, upgrades, montagem e produtos com condição especial de Natal. Pra deixar o seu setup em dia ou dar de presente.",
+    "ctaPrimary": "Garantir minha condição",
+    "ctaSecondary": "Ver ofertas"
+  },
+  "offers": {
+    "eyebrow": "Promoção de Natal · por tempo limitado",
+    "title": "Ofertas de Natal",
+    "subtitle": "PCs gamer e teclados com preço de Natal, parcelados em até 21x. Estoque limitado.",
+    "countdownLabel": "Termina em",
+    "units": {
+      "days": "dias",
+      "hours": "horas",
+      "minutes": "min",
+      "seconds": "seg"
+    },
+    "ended": "Promoção encerrada",
+    "hintDesktop": "Role a página ou arraste os cards para girar a vitrine",
+    "hintMobile": "Arraste os cards ou role a página para ver mais ofertas",
+    "prevLabel": "Oferta anterior",
+    "nextLabel": "Próxima oferta",
+    "categoryLabels": {
+      "pc": "PC Gamer",
+      "teclado": "Teclado"
+    },
+    "fromLabel": "de",
+    "installments": "em até 21x",
+    "saveLabel": "Economize",
+    "cta": "Consultar no WhatsApp",
+    "ctaMessage": "Olá, tudo bem? Vim do site e vi que vocês estão com promoções!",
+    "itemMessage": "Olá! Vi no site a oferta de Natal do {{item}} por {{price}}. Ainda tem?",
+    "servicesNote": "Serviços também entram na promoção: limpeza, manutenção, upgrade e montagem.",
+    "servicesCta": "Pedir orçamento",
+    "terms": "Preços válidos até 31/12/2026 ou enquanto durar o estoque. Parcelamento em até 21x. Fotos dos produtos reais da loja.",
+    "products": [
+      {
+        "id": "pc-ryzen-4060",
+        "category": "pc",
+        "name": "PC Gamer Ryzen 5 + RTX 4060",
+        "specs": "Ryzen 5 5600G · RTX 4060 8GB · 16GB RAM 3600MHz · SSD NVMe 500GB · B450M ASRock",
+        "oldPrice": 7299.99,
+        "price": 6149.99,
+        "image": "/uploads/natal/fotos/pc-ryzen-4060.webp"
+      },
+      {
+        "id": "attack-shark-x68he",
+        "category": "teclado",
+        "name": "Attack Shark X68 HE",
+        "specs": "Magnético · Atuação 0,01mm · 8K polling rate · RGB · Fita lateral",
+        "oldPrice": 599.99,
+        "price": 499.99,
+        "image": "/uploads/natal/fotos/attack-shark-x68he.webp"
+      },
+      {
+        "id": "pc-i5-12400f-4060",
+        "category": "pc",
+        "name": "PC Gamer i5 12400F + RTX 4060",
+        "specs": "Intel i5 12400F · RTX 4060 8GB · 32GB RAM 3200MHz · SSD NVMe 500GB · H610M ASRock",
+        "oldPrice": 7629.99,
+        "price": 6629.99,
+        "image": "/uploads/natal/fotos/pc-i5-12400f-4060.webp"
+      },
+      {
+        "id": "madlions-60he",
+        "category": "teclado",
+        "name": "Madlions MAD 60 HE Branco",
+        "specs": "Magnético 0,01mm · 8000Hz de polling · RGB · Fita lateral · Software próprio",
+        "oldPrice": 589.99,
+        "price": 499.99,
+        "image": "/uploads/natal/fotos/madlions-60he.webp"
+      },
+      {
+        "id": "pc-i5-9400f-3060",
+        "category": "pc",
+        "name": "PC Gamer i5 9400F + RTX 3060",
+        "specs": "Intel i5 9400F · RTX 3060 8GB · 16GB RAM 3200MHz · 750GB SSD/HD · B360M Asus TUF",
+        "oldPrice": 5489.99,
+        "price": 4649.99,
+        "image": "/uploads/natal/fotos/pc-i5-9400f-3060.webp"
+      },
+      {
+        "id": "ajazz-nk68-v2",
+        "category": "teclado",
+        "name": "AJAZZ NK68 V2 Branco",
+        "specs": "Mecânico · Switch Red · 17 modos de cor · Fita lateral · Construção robusta",
+        "oldPrice": 399.99,
+        "price": 319.99,
+        "image": "/uploads/natal/fotos/ajazz-nk68-v2.webp"
+      },
+      {
+        "id": "pc-i5-10400-3060",
+        "category": "pc",
+        "name": "PC Gamer i5 10400 + RTX 3060",
+        "specs": "Intel i5 10400 · RTX 3060 12GB · 16GB RAM 3200MHz · SSD SATA 480GB · H510M Gigabyte",
+        "oldPrice": 6299.99,
+        "price": 5179.99,
+        "image": "/uploads/natal/fotos/pc-i5-10400-3060.webp"
+      },
+      {
+        "id": "aula-win60he",
+        "category": "teclado",
+        "name": "Aula Win 60 HE",
+        "specs": "Magnético · Atuação 0,1mm · 8K polling rate · RGB · Fita lateral",
+        "oldPrice": 519.99,
+        "price": 399.99,
+        "image": "/uploads/natal/fotos/aula-win60he.webp"
+      },
+      {
+        "id": "pc-i5-12400f-4060-960",
+        "category": "pc",
+        "name": "PC Gamer i5 12400F + RTX 4060 · 960GB",
+        "specs": "Intel i5 12400F · RTX 4060 8GB · 32GB RAM 3200MHz · SSD SATA 960GB · H610M ASRock",
+        "oldPrice": 7189.99,
+        "price": 6299.99,
+        "image": "/uploads/natal/fotos/pc-i5-12400f-4060-960.webp"
+      },
+      {
+        "id": "tgt-sherman-lp60",
+        "category": "teclado",
+        "name": "TGT Sherman LP60",
+        "specs": "Mecânico · Switch Blue · RGB · Ótimo custo-benefício",
+        "oldPrice": 179.99,
+        "price": 99.99,
+        "image": "/uploads/natal/fotos/tgt-sherman-lp60.webp"
+      },
+      {
+        "id": "attack-shark-x98",
+        "category": "teclado",
+        "name": "Attack Shark X98",
+        "specs": "Layout 98% · Mecânico · RGB · Estrutura Gasket",
+        "oldPrice": 409.99,
+        "price": 299.99,
+        "image": "/uploads/natal/fotos/attack-shark-x98.webp"
+      },
+      {
+        "id": "ajazz-ak820-branco",
+        "category": "teclado",
+        "name": "AJAZZ AK820 Branco",
+        "specs": "Mecânico · Switch Red · Knob de volume · White light · Construção robusta",
+        "oldPrice": 449.99,
+        "price": 379.99,
+        "image": "/uploads/natal/fotos/ajazz-ak820-branco.webp"
+      },
+      {
+        "id": "madlions-60he-preto",
+        "category": "teclado",
+        "name": "Madlions MAD 60 HE Preto",
+        "specs": "Magnético 0,01mm · 8000Hz de polling · RGB · Fita lateral · Software próprio",
+        "oldPrice": 589.99,
+        "price": 499.99,
+        "image": "/uploads/natal/fotos/madlions-60he-preto.webp"
+      },
+      {
+        "id": "pichau-aurum-v60",
+        "category": "teclado",
+        "name": "Pichau Aurum V60",
+        "specs": "Mecânico · Switch Red · RGB · Construção boa",
+        "oldPrice": 239.99,
+        "price": 189.99,
+        "image": "/uploads/natal/fotos/pichau-aurum-v60.webp"
+      },
+      {
+        "id": "ajazz-nk68-v2-preto",
+        "category": "teclado",
+        "name": "AJAZZ NK68 V2 Preto",
+        "specs": "Mecânico · Switch Red · 17 modos de cor · Fita lateral · Construção robusta",
+        "oldPrice": 399.99,
+        "price": 319.99,
+        "image": "/uploads/natal/fotos/ajazz-nk68-v2-preto.webp"
+      },
+      {
+        "id": "ajazz-ak820-preto",
+        "category": "teclado",
+        "name": "AJAZZ AK820 Preto",
+        "specs": "Mecânico · Knob de volume · RGB · Construção robusta",
+        "oldPrice": 489.99,
+        "price": 399.99,
+        "image": "/uploads/natal/fotos/ajazz-ak820-preto.webp"
+      }
+    ]
+  },
+  "finalcta": {
+    "badge": "Próximo Passo",
+    "titleLine1": "Natal é a hora",
+    "titlePrefix": "do setup",
+    "rotatingWords": ["novo.", "renovado.", "mais rápido.", "dos sonhos."],
+    "titleSuffix": "",
+    "subtitle": "As condições de Natal valem até 31 de dezembro. Conta o que você precisa e a gente monta o orçamento com o desconto aplicado.",
+    "ctaPrimary": "Fazer orçamento",
+    "trustBadge": "Orçamento sem compromisso, condição de Natal garantida até 31/12"
+  },
+  "tapes": {
+    "front": "Ofertas de Natal",
+    "back": "Natal All Frames"
+  },
+  "cursorPromo": {
+    "eyebrow": "Novidade de Natal",
+    "title": "Cursores de Natal no site",
+    "text": "Troque a setinha por um gorro de Papai Noel ou uma bengala doce. Passe o mouse pra ver.",
+    "santahat": "Gorro",
+    "candycane": "Bengala",
+    "done": "Pronto! Dá pra trocar ou voltar ao normal em Configurações.",
+    "close": "Fechar"
+  }
+}

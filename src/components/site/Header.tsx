@@ -2,8 +2,10 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@tanstack/react-router";
 import { Menu, X, MapPin, Instagram, ArrowUpRight, Settings } from "lucide-react";
-import { NAV, WHATSAPP_URL, INSTAGRAM, INSTAGRAM_URL, ADDRESS } from "@/data/site";
+import { NAV, INSTAGRAM, INSTAGRAM_URL, ADDRESS } from "@/data/site";
 import { scrollToSection } from "@/lib/scrollToSection";
+import { isNatalActive, natalWhatsappUrl } from "@/lib/natal";
+import { ChristmasBar } from "@/components/site/natal/ChristmasBar";
 import logo from "@/assets/logo.webp";
 
 // SettingsPanel carregado sob demanda (React.lazy), não mais com import
@@ -45,6 +47,11 @@ export function Header() {
   // na hora cortaria essa animação pela metade).
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [activeHash, setActiveHash] = useState(NAV[0]!.href);
+  // Campanha de Natal (src/lib/natal.ts): faixa de aviso no topo + links de
+  // WhatsApp com a mensagem da promoção. Desligada, o Header fica idêntico
+  // ao de sempre.
+  const natalOn = isNatalActive();
+  const whatsappHref = natalWhatsappUrl(natalOn);
 
   useEffect(() => {
     // offset abaixo do header fixo — uma seção só vira "ativa" quando seu
@@ -106,7 +113,14 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* faixa "Natal All Frames" (só durante a campanha) — fica fixa no
+          topo em todas as páginas, o tempo todo. */}
+      {natalOn && <ChristmasBar />}
+
+      {/* o espaçamento que antes ficava no <header> passou pra cá, pra faixa
+          de Natal (acima) poder ocupar a largura toda, colada no topo. */}
+      <div className="px-3 pt-3 sm:px-4 sm:pt-4">
       {/* uma única pill flutuante, sempre — logo e botão de menu vivem
           dentro do mesmo contorno, nunca soltos cada um no seu canto.
           Sobre a hero fica bem sutil (um traço de contorno + leve vidro,
@@ -180,7 +194,7 @@ export function Header() {
 
         <div className="flex items-center justify-end gap-2 justify-self-end">
           <a
-            href={WHATSAPP_URL}
+            href={whatsappHref}
             target="_blank"
             rel="noreferrer"
             // mesmo efeito de hover do CTA principal da Hero (Hero.tsx,
@@ -227,6 +241,77 @@ export function Header() {
         </div>
       </div>
 
+        {open && (
+          <div
+            id="mobile-nav"
+            className={`animate-in fade-in slide-in-from-top-2 mt-2 ${
+              // com a faixa de Natal o header fica ~3rem mais alto
+              natalOn ? "max-h-[calc(100svh-9rem)]" : "max-h-[calc(100svh-6rem)]"
+            } overflow-y-auto rounded-3xl border border-white/12 bg-black/70 shadow-[0_16px_48px_-16px] shadow-black/60 backdrop-blur-xl duration-300 md:hidden`}
+          >
+            <nav className="flex flex-col px-6 pt-2 pb-6">
+              {NAV.map((item, i) => (
+                <Link
+                  key={item.href}
+                  to="/"
+                  hash={item.href === "#top" ? undefined : item.href.slice(1)}
+                  onClick={(e) => {
+                    setOpen(false);
+                    if (window.location.pathname === "/") {
+                      e.preventDefault();
+                      scrollToSection(item.href.slice(1));
+                      setActiveHash(item.href);
+                    }
+                  }}
+                  className="reveal-left group flex items-center justify-between gap-4 border-b border-white/10 py-5 transition-colors"
+                  style={{ animationDelay: `${i * 60}ms` }}
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-mono text-[11px] text-white/35">
+                      0{i + 1}
+                    </span>
+                    <span className="display text-2xl text-white transition-colors">
+                      {t(`nav:${item.key}`)}
+                    </span>
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                </Link>
+              ))}
+
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="reveal-left mt-6 inline-flex items-center justify-center gap-3 rounded-full bg-white px-4 py-4 text-center text-[12px] font-bold tracking-[0.1em] text-black uppercase shadow-[0_8px_40px_-8px] shadow-black/40"
+                style={{ animationDelay: `${NAV.length * 60}ms` }}
+              >
+                <WhatsAppIcon className="size-3.5" />
+                {t("talkToUs")}
+              </a>
+
+              <div
+                className="reveal-left mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12px] text-white/55"
+                style={{ animationDelay: `${(NAV.length + 1) * 60}ms` }}
+              >
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <Instagram className="size-3.5 shrink-0" aria-hidden />
+                  {INSTAGRAM}
+                </a>
+                <span className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                  {ADDRESS}
+                </span>
+              </div>
+            </nav>
+          </div>
+        )}
+      </div>
+
       {/* backdrop — clique fora fecha o menu */}
       {open && (
         <div
@@ -234,73 +319,6 @@ export function Header() {
           onClick={() => setOpen(false)}
           aria-hidden
         />
-      )}
-
-      {open && (
-        <div
-          id="mobile-nav"
-          className="animate-in fade-in slide-in-from-top-2 mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-3xl border border-white/12 bg-black/70 shadow-[0_16px_48px_-16px] shadow-black/60 backdrop-blur-xl duration-300 md:hidden"
-        >
-          <nav className="flex flex-col px-6 pt-2 pb-6">
-            {NAV.map((item, i) => (
-              <Link
-                key={item.href}
-                to="/"
-                hash={item.href === "#top" ? undefined : item.href.slice(1)}
-                onClick={(e) => {
-                  setOpen(false);
-                  if (window.location.pathname === "/") {
-                    e.preventDefault();
-                    scrollToSection(item.href.slice(1));
-                    setActiveHash(item.href);
-                  }
-                }}
-                className="reveal-left group flex items-center justify-between gap-4 border-b border-white/10 py-5 transition-colors"
-                style={{ animationDelay: `${i * 60}ms` }}
-              >
-                <span className="flex items-baseline gap-4">
-                  <span className="font-mono text-[11px] text-white/35">
-                    0{i + 1}
-                  </span>
-                  <span className="display text-2xl text-white transition-colors">
-                    {t(`nav:${item.key}`)}
-                  </span>
-                </span>
-                <ArrowUpRight className="size-4 shrink-0 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-              </Link>
-            ))}
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="reveal-left mt-6 inline-flex items-center justify-center gap-3 rounded-full bg-white px-4 py-4 text-center text-[12px] font-bold tracking-[0.1em] text-black uppercase shadow-[0_8px_40px_-8px] shadow-black/40"
-              style={{ animationDelay: `${NAV.length * 60}ms` }}
-            >
-              <WhatsAppIcon className="size-3.5" />
-              {t("talkToUs")}
-            </a>
-
-            <div
-              className="reveal-left mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12px] text-white/55"
-              style={{ animationDelay: `${(NAV.length + 1) * 60}ms` }}
-            >
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 transition-colors hover:text-white"
-              >
-                <Instagram className="size-3.5 shrink-0" aria-hidden />
-                {INSTAGRAM}
-              </a>
-              <span className="flex items-start gap-2">
-                <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-                {ADDRESS}
-              </span>
-            </div>
-          </nav>
-        </div>
       )}
 
       {settingsLoaded && (

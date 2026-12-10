@@ -85,7 +85,10 @@ export function ServicePage({ service }: { service: ServicePageData }) {
       <main>
         {/* banner */}
         <section id="service-hero" className="relative overflow-hidden">
-          <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/9] lg:aspect-[21/9]">
+          <div
+            suppressHydrationWarning
+            className="sk relative aspect-[4/3] w-full overflow-hidden bg-surface sm:aspect-[16/9] lg:aspect-[21/9]"
+          >
             <img
               src={bannerImage}
               alt={title}
@@ -150,7 +153,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
           />
 
           <div className="mx-auto max-w-[1600px] px-6 py-14 lg:px-14 md:py-20">
-            <div className={`max-w-2xl ${contentVisible ? "reveal-left" : "opacity-0"}`}>
+            <div className={`max-w-2xl ${contentVisible ? "reveal-left" : "reveal-wait opacity-0"}`}>
               <span className="eyebrow">{t("aboutServiceEyebrow")}</span>
               <p className="display mt-4 text-xl leading-snug md:text-2xl">{lead}</p>
               <p className="mt-6 text-[15px] leading-relaxed text-foreground/80">{description}</p>
@@ -158,7 +161,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
 
             {/* diferenciais — mantidos como estavam, só reposicionados */}
             <div
-              className={`mt-12 grid gap-4 sm:grid-cols-3 ${contentVisible ? "reveal-left" : "opacity-0"}`}
+              className={`mt-12 grid gap-4 sm:grid-cols-3 ${contentVisible ? "reveal-left" : "reveal-wait opacity-0"}`}
               style={{ animationDelay: "80ms" }}
             >
               {highlights.map((h, i) => (
@@ -177,7 +180,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
 
             {/* visão geral (esquerda) x pedidos à la carte (direita) */}
             <div
-              className={`mt-16 grid gap-10 border-t border-border pt-12 lg:grid-cols-2 lg:gap-16 ${contentVisible ? "reveal-left" : "opacity-0"}`}
+              className={`mt-16 grid gap-10 border-t border-border pt-12 lg:grid-cols-2 lg:gap-16 ${contentVisible ? "reveal-left" : "reveal-wait opacity-0"}`}
               style={{ animationDelay: "160ms" }}
             >
               <div>
@@ -226,7 +229,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
         {/* outros serviços */}
         <section ref={othersRef} className="border-t border-border">
           <div className="mx-auto max-w-[1600px] px-6 py-14 lg:px-14 md:py-20">
-            <span className={`eyebrow ${othersVisible ? "reveal-left" : "opacity-0"}`}>
+            <span className={`eyebrow ${othersVisible ? "reveal-left" : "reveal-wait opacity-0"}`}>
               {t("otherServicesEyebrow")}
             </span>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
@@ -245,7 +248,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
         {/* CTA */}
         <section ref={ctaRef} className="border-t border-border">
           <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 py-16 lg:px-14 md:py-20 sm:flex-row sm:items-center">
-            <div className={ctaVisible ? "reveal-left" : "opacity-0"}>
+            <div className={ctaVisible ? "reveal-left" : "reveal-wait opacity-0"}>
               <span className="eyebrow">{t("ctaEyebrow")}</span>
               <p className="display mt-3 max-w-md text-2xl md:text-3xl">{t("ctaTitle")}</p>
             </div>
@@ -253,7 +256,7 @@ export function ServicePage({ service }: { service: ServicePageData }) {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className={`group inline-flex w-full items-center justify-center gap-3 rounded-full bg-foreground px-6 py-4 text-[12px] font-bold tracking-[0.14em] text-background uppercase shadow-[0_8px_40px_-8px] shadow-black/30 transition-all hover:shadow-black/40 sm:w-auto sm:justify-start sm:gap-4 ${ctaVisible ? "reveal-left" : "opacity-0"}`}
+              className={`group inline-flex w-full items-center justify-center gap-3 rounded-full bg-foreground px-6 py-4 text-[12px] font-bold tracking-[0.14em] text-background uppercase shadow-[0_8px_40px_-8px] shadow-black/30 transition-all hover:shadow-black/40 sm:w-auto sm:justify-start sm:gap-4 ${ctaVisible ? "reveal-left" : "reveal-wait opacity-0"}`}
               style={{ animationDelay: "100ms" }}
             >
               {t("ctaButton")}
@@ -283,10 +286,10 @@ function OtherServiceCard({
 
   return (
     <div
-      className={`group overflow-hidden rounded-xl border border-border bg-surface ${visible ? "reveal-left" : "opacity-0"}`}
+      className={`group overflow-hidden rounded-xl border border-border bg-surface ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
       style={{ animationDelay: `${delay}ms` }}
     >
-      <div className="aspect-[16/9] overflow-hidden">
+      <div suppressHydrationWarning className="sk relative aspect-[16/9] overflow-hidden">
         <img
           src={bannerImage}
           alt=""

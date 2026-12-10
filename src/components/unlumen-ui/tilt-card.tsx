@@ -25,6 +25,9 @@ export interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** wraps the card in a client-side route (TanStack Router) instead of a plain `<a>` */
   href?: string;
   children?: React.ReactNode;
+  /** enfeite opcional colado no topo do card, por cima de tudo (ex.: a neve
+   *  acumulada da campanha de Natal, SnowCap). Segue o tilt/scale do card. */
+  decoration?: React.ReactNode;
   tiltProps?: Omit<TiltProps, "children" | "className">;
 }
 
@@ -47,6 +50,7 @@ export function TiltCard({
   imagePosition,
   href,
   children,
+  decoration,
   tiltProps,
   className,
   ...props
@@ -125,7 +129,10 @@ export function TiltCard({
         // camadas (igual ao componente original) — sem isso, o
         // mix-blend-mode: difference do círculo pinta por cima da foto
         // também e inverte as cores dela, que é o bug que voltou aqui.
-        <div className="relative z-10 h-full w-2/5 shrink-0 border-l border-border">
+        <div
+          suppressHydrationWarning
+          className="sk relative z-10 h-full w-2/5 shrink-0 border-l border-border bg-surface"
+        >
           <img
             src={imageSrc}
             alt={imageAlt}
@@ -144,6 +151,10 @@ export function TiltCard({
           antes por engano. Desmontado (não só escondido) em Animações
           Reduzidas/Nenhuma — ver comentário acima. */}
       {!isReducedOrNone && <ClippedCircle circleClassName="bg-white" circleSize={800} />}
+
+      {decoration && (
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-30">{decoration}</div>
+      )}
     </Tilt>
   );
 

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { isNatalActive } from "@/lib/natal";
 
 /* =========================================================================
  * Cursor personalizado global — painel de Configurações, seção "Cursor".
@@ -19,7 +20,26 @@ import { useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "af-cursor";
 
-export type CursorOption = "default" | "sword" | "plane" | "sukuna" | "playstation";
+export type CursorOption =
+  | "default"
+  | "santahat"
+  | "candycane"
+  | "sword"
+  | "plane"
+  | "sukuna"
+  | "playstation";
+
+// Cursores de Natal (gorro de Papai Noel e bengala doce): só aparecem
+// enquanto a campanha de Natal estiver ativa (src/lib/natal.ts). Depois
+// dela, quem estava usando um deles volta pro cursor padrão sozinho (o valor
+// salvo deixa de ser uma opção válida). Vêm logo depois do "Padrão" pra
+// aparecerem primeiro na lista.
+export const NATAL_CURSORS = isNatalActive()
+  ? ([
+      { value: "santahat", thumbnail: "/cursors/santahat.png" },
+      { value: "candycane", thumbnail: "/cursors/candycane.png" },
+    ] as const)
+  : ([] as const);
 
 // Sem "label" aqui de propósito: o nome de cada opção vem traduzido de
 // settings.json (chave "cursor.<value>"), lido no SettingsPanel.tsx via
@@ -30,6 +50,7 @@ export const CURSOR_OPTIONS: {
   thumbnail: string | null;
 }[] = [
   { value: "default", thumbnail: null },
+  ...NATAL_CURSORS,
   { value: "sword", thumbnail: "/cursors/sword.png" },
   { value: "plane", thumbnail: "/cursors/plane.png" },
   { value: "sukuna", thumbnail: "/cursors/sukuna.png" },

@@ -18,6 +18,11 @@ import NotFound1 from "@/components/ui/8bit-not-found1";
 import { Header } from "@/components/site/Header";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { DevSignature } from "@/components/site/DevSignature";
+import { Snowfall } from "@/components/site/natal/Snowfall";
+import { NatalCursorPromo } from "@/components/site/natal/NatalCursorPromo";
+import { SkeletonWatcher } from "@/components/site/SkeletonWatcher";
+import { PAGE_SKELETON_SCRIPT } from "@/lib/page-skeleton";
+import { isNatalActive } from "@/lib/natal";
 
 // Página 404 "estilo jogo retrô" (8-bit) — pedido explícito do cliente pra
 // recriar https://21st.dev/community/components?q=404&preview=%2F%40theorcdev%2Fcomponents%2F8bit-not-found1
@@ -162,8 +167,12 @@ const LOAD_FONTS_SCRIPT = `
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    // suppressHydrationWarning: o script do skeleton põe/tira a classe
+    // `sk-loading` no <html> antes/depois do React assumir a página
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        {/* skeleton da página inteira — precisa rodar antes da 1ª pintura */}
+        <script dangerouslySetInnerHTML={{ __html: PAGE_SKELETON_SCRIPT }} />
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: LOAD_FONTS_SCRIPT }} />
         <noscript>
@@ -172,8 +181,12 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        {/* neve caindo no site todo durante a campanha de Natal */}
+        {isNatalActive() && <Snowfall />}
+        {isNatalActive() && <NatalCursorPromo />}
         <FloatingWhatsApp />
         <DevSignature />
+        <SkeletonWatcher />
         <Scripts />
       </body>
     </html>

@@ -48,7 +48,8 @@ export function ProjectCard({
       params={{ slug: project.slug }}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`group relative block overflow-hidden rounded-md border border-border/70 bg-surface transition-colors duration-300 hover:border-foreground/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${aspectClassName} ${visible ? "reveal-left" : "opacity-0"} ${className}`}
+      suppressHydrationWarning
+      className={`sk group relative block overflow-hidden rounded-md border border-border/70 bg-surface transition-colors duration-300 hover:border-foreground/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${aspectClassName} ${visible ? "reveal-left" : "reveal-wait opacity-0"} ${className}`}
       style={{
         animationDelay: `${delay}ms`,
         boxShadow: "0 10px 30px -10px rgba(0,0,0,0.8), 0 30px 70px -20px rgba(0,0,0,0.6)",

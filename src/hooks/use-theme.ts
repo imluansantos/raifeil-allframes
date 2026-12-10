@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { isNatalActive } from "@/lib/natal";
 
 /* =========================================================================
  * Fonte única de verdade do tema global dark/light.
@@ -18,6 +19,14 @@ import { useSyncExternalStore } from "react";
 const STORAGE_KEY = "af-theme";
 export type Theme = "dark" | "light";
 
+// TEMPORÁRIO — campanha de Natal: as decorações (neve, verde, pisca-pisca)
+// foram feitas pro tema escuro, então enquanto a campanha estiver ativa o
+// site fica sempre escuro e a opção de tema claro some do Footer e das
+// Configurações. A preferência salva NÃO é apagada: quem tinha escolhido o
+// claro volta a ver o claro sozinho quando a campanha acabar (flag
+// `enabled` desligada ou depois de `endsAt`, em natal.json).
+export const THEME_LOCKED = isNatalActive();
+
 let theme: Theme = "dark";
 let hydrated = false;
 const listeners = new Set<() => void>();
@@ -29,6 +38,7 @@ function applyTheme(next: Theme) {
 }
 
 function readStored(): Theme {
+  if (THEME_LOCKED) return "dark";
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
@@ -48,6 +58,7 @@ function hydrate() {
 }
 
 function setTheme(next: Theme) {
+  if (THEME_LOCKED) next = "dark";
   theme = next;
   applyTheme(next);
   try {

@@ -50,7 +50,7 @@ export function Testimonials() {
       <div className="relative mx-auto max-w-[1600px] px-6 py-20 lg:px-14 md:py-28">
         <div className="max-w-xl text-veil">
           <div
-            className={`flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "0ms" }}
           >
             <span
@@ -64,7 +64,7 @@ export function Testimonials() {
             <span className="eyebrow">{t("eyebrow")}</span>
           </div>
           <h2
-            className={`display mt-5 max-w-[16ch] text-4xl text-foreground md:text-6xl ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display mt-5 max-w-[16ch] text-4xl text-foreground md:text-6xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("title")}
@@ -72,7 +72,7 @@ export function Testimonials() {
         </div>
 
         <div
-          className={`mt-14 ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-14 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "220ms" }}
         >
           <TestimonialsMarquee />

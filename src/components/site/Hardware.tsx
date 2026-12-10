@@ -87,7 +87,7 @@ export function Hardware() {
       <div className="mx-auto grid max-w-[1600px] gap-10 px-6 lg:grid-cols-[22rem_1fr] lg:items-center lg:gap-16 lg:px-14">
         <div className="text-veil lg:border-r lg:border-border lg:pr-16">
           <div
-            className={`flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "0ms" }}
           >
             <span
@@ -102,14 +102,14 @@ export function Hardware() {
           </div>
 
           <h3
-            className={`display mt-4 text-2xl text-foreground md:text-3xl ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display mt-4 text-2xl text-foreground md:text-3xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("title")}
           </h3>
 
           <p
-            className={`mt-4 text-[15px] leading-relaxed text-foreground/85 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`mt-4 text-[15px] leading-relaxed text-foreground/85 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "160ms" }}
           >
             {t("subtitle")}
@@ -118,7 +118,7 @@ export function Hardware() {
 
         {/* mobile: static grid — every brand visible immediately, no marquee timing to wait on */}
         <div
-          className={`grid grid-cols-4 gap-x-3 gap-y-6 md:hidden ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`grid grid-cols-4 gap-x-3 gap-y-6 md:hidden ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "240ms" }}
         >
           {LOGOS.map((logo) => (
@@ -138,7 +138,7 @@ export function Hardware() {
 
         {/* desktop: continuous logo marquee — fade nas bordas, pausa no hover (mouse only), tripled for seamless tiling */}
         <div
-          className={`logo-loop-wrap relative hidden overflow-hidden py-4 md:block ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`logo-loop-wrap relative hidden overflow-hidden py-4 md:block ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{
             animationDelay: "240ms",
             maskImage:

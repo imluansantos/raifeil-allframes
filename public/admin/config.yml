@@ -52,6 +52,121 @@ collections:
     label: "Textos do site"
     description: "Cada item abaixo é um texto (ou grupo de textos) que aparece em algum lugar do site. Só o português é editável aqui — as outras línguas continuam como estão."
     files:
+      # Campanha de Natal (src/lib/natal.ts) — fica no topo da lista de
+      # propósito, por ser temporária e a mais editada em dezembro. Desmarcar
+      # "Campanha ligada" (ou deixar a data de término passar) devolve o site
+      # inteiro pro visual/texto de sempre.
+      - name: "natal"
+        label: "Campanha de Natal"
+        file: "src/i18n/locales/pt/natal.json"
+        fields:
+          - { label: "Campanha ligada", name: "enabled", widget: "boolean", hint: "Desligado, o site volta a ser exatamente o de antes (sem neve, sem faixa, sem ofertas)." }
+          - { label: "Data e hora de término", name: "endsAt", widget: "string", hint: "Formato: 2026-12-31T23:59:59-03:00 (ano-mês-diaThora:min:seg-03:00). Depois desse horário a campanha se desliga sozinha." }
+          - { label: "Mensagem padrão do WhatsApp", name: "whatsappMessage", widget: "text" }
+          - label: "Aba do navegador e prévia do link"
+            name: "meta"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Descrição", name: "description", widget: "text" }
+          - label: "Faixa do topo"
+            name: "bar"
+            widget: "object"
+            fields:
+              - { label: "Rótulo", name: "label", widget: "string" }
+              - { label: "Texto (computador)", name: "text", widget: "string" }
+              - { label: "Texto curto (celular)", name: "textShort", widget: "string" }
+              - { label: "Texto antes da contagem", name: "countdownPrefix", widget: "string" }
+              - { label: "Botão", name: "cta", widget: "string" }
+          - label: "Banner principal"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Texto pequeno acima do título", name: "eyebrow", widget: "string" }
+              - { label: "Título — linha 1", name: "headline1", widget: "string" }
+              - { label: "Título — linha 2 (mais clara)", name: "headline2", widget: "string" }
+              - { label: "Título — linha 3", name: "headline3", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - { label: "Botão principal (WhatsApp)", name: "ctaPrimary", widget: "string" }
+              - { label: "Link secundário (rola até as ofertas)", name: "ctaSecondary", widget: "string" }
+          - label: "Fitas do banner principal"
+            name: "tapes"
+            widget: "object"
+            fields:
+              - { label: "Fita vermelha (frente)", name: "front", widget: "string" }
+              - { label: "Fita branca (atrás)", name: "back", widget: "string" }
+          - label: "Seção de ofertas (galeria circular, fundo verde)"
+            name: "offers"
+            widget: "object"
+            fields:
+              - { label: "Texto pequeno acima do título", name: "eyebrow", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - { label: "Texto antes da contagem regressiva", name: "countdownLabel", widget: "string" }
+              - label: "Unidades da contagem"
+                name: "units"
+                widget: "object"
+                fields:
+                  - { label: "Dias", name: "days", widget: "string" }
+                  - { label: "Horas", name: "hours", widget: "string" }
+                  - { label: "Minutos", name: "minutes", widget: "string" }
+                  - { label: "Segundos", name: "seconds", widget: "string" }
+              - { label: "Texto quando a promoção acaba", name: "ended", widget: "string" }
+              - { label: "Dica abaixo da galeria (computador)", name: "hintDesktop", widget: "string" }
+              - { label: "Dica abaixo da galeria (celular)", name: "hintMobile", widget: "string" }
+              - { label: "Acessibilidade — botão oferta anterior", name: "prevLabel", widget: "string" }
+              - { label: "Acessibilidade — botão próxima oferta", name: "nextLabel", widget: "string" }
+              - label: "Nome da categoria no card"
+                name: "categoryLabels"
+                widget: "object"
+                fields:
+                  - { label: "PC", name: "pc", widget: "string" }
+                  - { label: "Teclado", name: "teclado", widget: "string" }
+              - { label: "Palavra antes do preço antigo (\"de\")", name: "fromLabel", widget: "string" }
+              - { label: "Parcelamento (ex.: em até 21x)", name: "installments", widget: "string" }
+              - { label: "Texto antes da economia (\"Economize\")", name: "saveLabel", widget: "string" }
+              - { label: "Botão embaixo da vitrine", name: "cta", widget: "string" }
+              - { label: "Mensagem do WhatsApp do botão embaixo da vitrine", name: "ctaMessage", widget: "text" }
+              - { label: "Mensagem do WhatsApp ao escolher um produto (mantenha {{item}} e {{price}})", name: "itemMessage", widget: "text" }
+              - { label: "Faixa de serviços (embaixo da galeria)", name: "servicesNote", widget: "string" }
+              - { label: "Botão da faixa de serviços", name: "servicesCta", widget: "string" }
+              - { label: "Condições / letras miúdas", name: "terms", widget: "text" }
+              - label: "Promoções (cada uma vira um card da galeria, nesta ordem)"
+                name: "products"
+                widget: "list"
+                summary: "{{fields.name}} — de {{fields.oldPrice}} por {{fields.price}}"
+                fields:
+                  - { label: "ID (sem espaços, único)", name: "id", widget: "string" }
+                  - { label: "Categoria", name: "category", widget: "select", options: [{ label: "PC Gamer", value: "pc" }, { label: "Teclado", value: "teclado" }] }
+                  - { label: "Nome", name: "name", widget: "string" }
+                  - { label: "Especificações (separe com ·)", name: "specs", widget: "text" }
+                  - { label: "Preço antigo (\"de\"), ex.: 589.99", name: "oldPrice", widget: "number", value_type: "float" }
+                  - { label: "Preço de Natal (\"por\"), ex.: 499.99", name: "price", widget: "number", value_type: "float" }
+                  - { label: "Foto do produto (retangular, de preferência 800×660 — aparece inteira no topo do card)", name: "image", widget: "image", media_folder: "/public/uploads/natal/fotos", public_folder: "/uploads/natal/fotos" }
+          - label: "Chamada final (fim da página)"
+            name: "finalcta"
+            widget: "object"
+            fields:
+              - { label: "Selo acima do título", name: "badge", widget: "string" }
+              - { label: "Título — linha 1", name: "titleLine1", widget: "string" }
+              - { label: "Título — texto antes da palavra que gira", name: "titlePrefix", widget: "string" }
+              - { label: "Palavras que giram", name: "rotatingWords", widget: "list" }
+              - { label: "Título — texto depois da palavra que gira", name: "titleSuffix", widget: "string", required: false }
+              - { label: "Subtítulo", name: "subtitle", widget: "text" }
+              - { label: "Botão principal", name: "ctaPrimary", widget: "string" }
+              - { label: "Selo abaixo dos botões", name: "trustBadge", widget: "string" }
+          - label: "Aviso dos cursores de Natal (canto inferior esquerdo, 1ª visita, só no computador)"
+            name: "cursorPromo"
+            widget: "object"
+            fields:
+              - { label: "Linha de cima (pequena)", name: "eyebrow", widget: "string" }
+              - { label: "Título", name: "title", widget: "string" }
+              - { label: "Texto", name: "text", widget: "text" }
+              - { label: "Botão do gorro", name: "santahat", widget: "string" }
+              - { label: "Botão da bengala", name: "candycane", widget: "string" }
+              - { label: "Mensagem depois de escolher", name: "done", widget: "text" }
+              - { label: "Botão fechar (leitor de tela)", name: "close", widget: "string" }
+
       - name: "header"
         label: "Cabeçalho (menu no topo)"
         file: "src/i18n/locales/pt/header.json"
@@ -656,6 +771,8 @@ collections:
             widget: "object"
             fields:
               - { label: "Padrão", name: "default", widget: "string" }
+              - { label: "Gorro de Papai Noel (só na campanha de Natal)", name: "santahat", widget: "string" }
+              - { label: "Bengala Doce (só na campanha de Natal)", name: "candycane", widget: "string" }
               - { label: "Espada de Diamante", name: "sword", widget: "string" }
               - { label: "Avião de Papel", name: "plane", widget: "string" }
               - { label: "Sukuna", name: "sukuna", widget: "string" }

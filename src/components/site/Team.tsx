@@ -68,18 +68,19 @@ function TeamCard({
   return (
     <div
       style={{ perspective: "900px", animationDelay: `${delay}ms` }}
-      className={visible ? "reveal-left" : "opacity-0"}
+      className={visible ? "reveal-left" : "reveal-wait opacity-0"}
     >
       <div
         ref={cardRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
+        suppressHydrationWarning
         style={{
           transition: "transform 0.5s cubic-bezier(0.16,1,0.3,1)",
           boxShadow: "var(--card-shadow)",
           ...style,
         }}
-        className="group relative aspect-[3/5.5] w-full overflow-hidden rounded-lg border border-border bg-surface will-change-transform lg:aspect-[3/4]"
+        className={`group relative aspect-[3/5.5] w-full overflow-hidden rounded-lg border border-border bg-surface will-change-transform lg:aspect-[3/4]${photo ? " sk" : ""}`}
       >
         {/* cursor-tracked spotlight */}
         <div
@@ -237,11 +238,11 @@ export function Team() {
           fim do texto do AboutUs e o título "Nossa Equipe". */}
       <div className="mx-auto max-w-[1600px] px-6 pt-14 pb-16 lg:px-14 md:pt-20 md:pb-20">
         <div className="max-w-xl text-veil">
-          <h2 className={`display text-3xl md:text-5xl ${visible ? "reveal-left" : "opacity-0"}`}>
+          <h2 className={`display text-3xl md:text-5xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}>
             {t("title")}
           </h2>
           <p
-            className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("subtitle")}

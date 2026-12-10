@@ -106,7 +106,7 @@ export function AboutUs() {
           </span>
 
           <div
-            className={`relative flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`relative flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "0ms" }}
           >
             <span className="h-3 w-px origin-top bg-foreground" aria-hidden />
@@ -114,21 +114,21 @@ export function AboutUs() {
           </div>
 
           <p
-            className={`display relative mt-6 max-w-xl text-[26px] leading-[1.18] md:text-[32px] lg:text-[36px] ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display relative mt-6 max-w-xl text-[26px] leading-[1.18] md:text-[32px] lg:text-[36px] ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "100ms" }}
           >
             <span className="text-muted-foreground/50">{t("titleMuted")}</span> {t("titleRest")}
           </p>
 
           <p
-            className={`relative mt-6 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:text-[18px] ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`relative mt-6 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:text-[18px] ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "220ms" }}
           >
             {t("paragraph1")}
           </p>
 
           <p
-            className={`relative mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:text-[18px] ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`relative mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:text-[18px] ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "260ms" }}
           >
             {t("paragraph2")}
@@ -141,7 +141,7 @@ export function AboutUs() {
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className={`relative mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-[12.5px] font-semibold tracking-[0.02em] text-foreground uppercase transition-colors hover:border-foreground/40 hover:bg-background md:hidden ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`relative mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-[12.5px] font-semibold tracking-[0.02em] text-foreground uppercase transition-colors hover:border-foreground/40 hover:bg-background md:hidden ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "300ms" }}
           >
             {expanded ? t("showLess") : t("expandMore")}
@@ -152,7 +152,7 @@ export function AboutUs() {
           </button>
 
           <p
-            className={`relative mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:mt-4 md:block md:text-[18px] ${expanded ? "block" : "hidden"} ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`relative mt-4 max-w-xl text-[16px] leading-relaxed text-muted-foreground md:mt-4 md:block md:text-[18px] ${expanded ? "block" : "hidden"} ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "300ms" }}
           >
             {t("paragraph3")}
@@ -160,7 +160,7 @@ export function AboutUs() {
         </div>
 
         {/* fachada da loja */}
-        <div className={`relative ${visible ? "reveal-left" : "opacity-0"}`} style={{ animationDelay: "180ms" }}>
+        <div className={`relative ${visible ? "reveal-left" : "reveal-wait opacity-0"}`} style={{ animationDelay: "180ms" }}>
           <div
             role="button"
             tabIndex={0}
@@ -241,7 +241,7 @@ export function AboutUs() {
             // caixa da foto sem nada ficar invisível.
             className="group relative aspect-[3/2] w-full cursor-pointer rounded-md border border-border bg-surface"
           >
-            <div className="absolute inset-0 overflow-hidden rounded-md">
+            <div suppressHydrationWarning className="sk absolute inset-0 overflow-hidden rounded-md">
               <img
                 src={customStorePhoto || storefront}
                 alt={t("storeAlt")}
@@ -296,13 +296,15 @@ export function AboutUs() {
                 >
                   <X className="size-4" />
                 </button>
-                <iframe
-                  title="Localização da All Frames Technology no mapa"
-                  src={MAPS_EMBED_URL}
-                  className="h-48 w-full border-0 sm:h-56"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <div suppressHydrationWarning className="sk relative h-48 w-full bg-surface sm:h-56">
+                  <iframe
+                    title="Localização da All Frames Technology no mapa"
+                    src={MAPS_EMBED_URL}
+                    className="absolute inset-0 size-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
                 <div className="p-5">
                   <p className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.12em] text-foreground uppercase">
                     <MapPin className="size-4 shrink-0" aria-hidden />

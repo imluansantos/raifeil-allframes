@@ -440,6 +440,18 @@
    hotspot (segundo par de números) é a ponta de cada desenho (bico do
    avião, ponta da espada/seta), pra clicar exatamente onde a "ponta"
    aponta, igual ao cursor padrão do sistema. */
+/* cursores de Natal (só listados durante a campanha — use-cursor.ts);
+   ponta: o pompom do gorro / a ponta reta da bengala */
+html.cursor-santahat,
+html.cursor-santahat * {
+  cursor: url("/cursors/santahat.png") 3 3, auto !important;
+}
+
+html.cursor-candycane,
+html.cursor-candycane * {
+  cursor: url("/cursors/candycane.png") 2 2, auto !important;
+}
+
 html.cursor-sword,
 html.cursor-sword * {
   cursor: url("/cursors/sword.png") 0 0, auto !important;
@@ -827,4 +839,587 @@ html.cursor-playstation * {
     rgba(93, 163, 255, 0.06) 35%,
     transparent 70%
   );
+}
+
+/* ---- Campanha de Natal (src/lib/natal.ts) ----------------------------
+   Tudo que é visual e exclusivo do Natal mora aqui, num bloco só — fácil
+   de achar e de apagar depois da campanha (os componentes em
+   src/components/site/natal/ também só são montados com ela ativa).
+
+   A paleta continua preto/branco/cinza; a ÚNICA cor nova é o vermelho de
+   Natal, usado só nas fitas da Hero e no valor de cada oferta. Pra testar
+   a campanha 100% monocromática, basta trocar --natal-accent por
+   var(--foreground). */
+:root {
+  --natal-red: oklch(0.53 0.19 25);
+  --natal-accent: oklch(0.7 0.16 25);
+}
+
+:root.light,
+.theme-gray,
+.theme-light {
+  --natal-accent: oklch(0.5 0.19 25);
+}
+
+.natal-accent {
+  color: var(--natal-accent);
+}
+
+/* fitas "Ofertas de Natal" nos cantos da Hero (ChristmasTapes.tsx) — duas
+   linhas finas perto de cada borda, igual fita de presente/isolamento. */
+.natal-tape {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 10px 24px -10px rgba(0, 0, 0, 0.75);
+}
+
+.natal-tape-red {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 3px,
+      rgba(255, 255, 255, 0.5) 3px,
+      rgba(255, 255, 255, 0.5) 4px,
+      transparent 4px,
+      transparent calc(100% - 4px),
+      rgba(255, 255, 255, 0.5) calc(100% - 4px),
+      rgba(255, 255, 255, 0.5) calc(100% - 3px),
+      transparent calc(100% - 3px)
+    ),
+    var(--natal-red);
+}
+
+.natal-tape-white {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 3px,
+      var(--natal-red) 3px,
+      var(--natal-red) 4px,
+      transparent 4px,
+      transparent calc(100% - 4px),
+      var(--natal-red) calc(100% - 4px),
+      var(--natal-red) calc(100% - 3px),
+      transparent calc(100% - 3px)
+    ),
+    oklch(0.97 0.004 80);
+}
+
+/* neve acumulada (SnowCap.tsx) — no modo claro a neve branca ficaria
+   invisível sobre card branco; uma sombra fininha desenha o contorno. */
+:root.light .snow-cap,
+.theme-light .snow-cap,
+.theme-gray .snow-cap {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22));
+}
+
+/* ---- Faixa de fotos da Hero (ShowcaseMarquee.tsx) -----------------------
+   Movimento ligado à rolagem rodando na placa de vídeo (scroll-driven
+   animation): a trilha anda 1/3 da largura (uma volta) por iteração e o
+   número de iterações (inline, calculado no componente) estica isso pela
+   rolagem da página toda. Só liga quando o componente marca data-scroll. */
+@keyframes marqueeScrollLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+@keyframes marqueeScrollRight {
+  from {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  [data-scroll="left"],
+  [data-scroll="right"] {
+    animation-name: marqueeScrollLeft;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+  [data-scroll="right"] {
+    animation-name: marqueeScrollRight;
+  }
+}
+
+/* ---- Neve caindo (Snowfall.tsx) ---------------------------------------
+   Cada floco é um <span> animado só com transform → roda no compositor
+   (GPU), sem JavaScript nem redesenho por quadro. 3 trajetórias de
+   balanço; a duração de cada floco vem de --d (inline). */
+.natal-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: #fff;
+  will-change: transform;
+  animation-name: natalFlake1;
+  animation-duration: var(--d, 20s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.natal-flake-2 {
+  animation-name: natalFlake2;
+}
+.natal-flake-3 {
+  animation-name: natalFlake3;
+}
+:root.light .natal-flake {
+  background: rgb(120 132 150);
+}
+@keyframes natalFlake1 {
+  0% {
+    transform: translate3d(0.0px, -12px, 0);
+  }
+  12.5% {
+    transform: translate3d(12.0px, calc(0.125 * (100vh + 24px) - 12px), 0);
+  }
+  25% {
+    transform: translate3d(0.0px, calc(0.250 * (100vh + 24px) - 12px), 0);
+  }
+  37.5% {
+    transform: translate3d(-12.0px, calc(0.375 * (100vh + 24px) - 12px), 0);
+  }
+  50% {
+    transform: translate3d(-0.0px, calc(0.500 * (100vh + 24px) - 12px), 0);
+  }
+  62.5% {
+    transform: translate3d(12.0px, calc(0.625 * (100vh + 24px) - 12px), 0);
+  }
+  75% {
+    transform: translate3d(0.0px, calc(0.750 * (100vh + 24px) - 12px), 0);
+  }
+  87.5% {
+    transform: translate3d(-12.0px, calc(0.875 * (100vh + 24px) - 12px), 0);
+  }
+  100% {
+    transform: translate3d(-0.0px, calc(100vh + 12px), 0);
+  }
+}
+@keyframes natalFlake2 {
+  0% {
+    transform: translate3d(0.0px, -12px, 0);
+  }
+  12.5% {
+    transform: translate3d(18.5px, calc(0.125 * (100vh + 24px) - 12px), 0);
+  }
+  25% {
+    transform: translate3d(14.1px, calc(0.250 * (100vh + 24px) - 12px), 0);
+  }
+  37.5% {
+    transform: translate3d(-7.7px, calc(0.375 * (100vh + 24px) - 12px), 0);
+  }
+  50% {
+    transform: translate3d(-20.0px, calc(0.500 * (100vh + 24px) - 12px), 0);
+  }
+  62.5% {
+    transform: translate3d(-7.7px, calc(0.625 * (100vh + 24px) - 12px), 0);
+  }
+  75% {
+    transform: translate3d(14.1px, calc(0.750 * (100vh + 24px) - 12px), 0);
+  }
+  87.5% {
+    transform: translate3d(18.5px, calc(0.875 * (100vh + 24px) - 12px), 0);
+  }
+  100% {
+    transform: translate3d(0.0px, calc(100vh + 12px), 0);
+  }
+}
+@keyframes natalFlake3 {
+  0% {
+    transform: translate3d(0.0px, -12px, 0);
+  }
+  12.5% {
+    transform: translate3d(25.9px, calc(0.125 * (100vh + 24px) - 12px), 0);
+  }
+  25% {
+    transform: translate3d(-19.8px, calc(0.250 * (100vh + 24px) - 12px), 0);
+  }
+  37.5% {
+    transform: translate3d(-10.7px, calc(0.375 * (100vh + 24px) - 12px), 0);
+  }
+  50% {
+    transform: translate3d(28.0px, calc(0.500 * (100vh + 24px) - 12px), 0);
+  }
+  62.5% {
+    transform: translate3d(-10.7px, calc(0.625 * (100vh + 24px) - 12px), 0);
+  }
+  75% {
+    transform: translate3d(-19.8px, calc(0.750 * (100vh + 24px) - 12px), 0);
+  }
+  87.5% {
+    transform: translate3d(25.9px, calc(0.875 * (100vh + 24px) - 12px), 0);
+  }
+  100% {
+    transform: translate3d(0.0px, calc(100vh + 12px), 0);
+  }
+}
+/* celular: metade dos flocos */
+@media (max-width: 767px) {
+  .natal-flake:nth-child(2n) {
+    display: none;
+  }
+}
+/* Animações "Reduzidas": metade dos flocos, caindo mais devagar */
+.motion-reduced .natal-flake:nth-child(2n) {
+  display: none;
+}
+.motion-reduced .natal-flake {
+  animation-duration: calc(var(--d, 20s) * 1.6);
+}
+/* "Nenhuma" e "reduzir movimento" do sistema: sem neve */
+.motion-none .natal-snow,
+html.sk-loading .natal-snow {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-snow {
+    display: none;
+  }
+}
+
+/* seção Ofertas de Natal (ChristmasOffers.tsx / ChristmasScene.tsx) —
+   pisca-pisca, bolas balançando, brilhos e entrada dos cards. Tudo leve
+   (só opacity/transform) e desligado em Animações "Reduzidas"/"Nenhuma". */
+@keyframes natalTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.natal-twinkle {
+  animation: natalTwinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes natalSway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.natal-sway {
+  animation: natalSway 6s ease-in-out infinite;
+}
+
+@keyframes natalSparkle {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.6);
+  }
+}
+
+.natal-sparkle {
+  animation: natalSparkle 3.2s ease-in-out infinite;
+}
+
+/* aviso "Novidade de Natal" (NatalCursorPromo.tsx): sobe de leve ao aparecer */
+@keyframes natalPromoIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.natal-promo-in {
+  animation: natalPromoIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.motion-reduced .natal-promo-in {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-promo-in {
+    animation: none;
+  }
+}
+@keyframes natalCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.natal-card-in {
+  animation: natalCardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-reduced .natal-twinkle,
+.motion-reduced .natal-sway,
+.motion-reduced .natal-sparkle {
+  animation: none;
+}
+/* seção fora da tela (ChristmasOffers marca data-offscreen): pisca-pisca,
+   bolinhas e brilhos param — nada fica animando onde ninguém vê */
+#ofertas[data-offscreen] :is(.natal-twinkle, .natal-sway, .natal-sparkle) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-twinkle,
+  .natal-sway,
+  .natal-sparkle,
+  .natal-card-in {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* preço no botão da galeria de Natal: troca com um "deslize" curto quando o
+   card do centro muda (ChristmasOffers.tsx). */
+@keyframes natalPriceIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.natal-price-in {
+  animation: natalPriceIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---- Skeleton loading (fotos, mapa, cards da vitrine de Natal) ---------
+   Container com `sk` (precisa ser relative/absolute) vira um bloco cinza
+   com um brilho atravessando enquanto a mídia carrega:
+   - ::before = o bloco (tom levemente mais claro que o fundo, parado);
+   - ::after  = o brilho, animando só `transform` — roda no compositor
+     (GPU), sem repintar nada a cada quadro;
+   - os dois ficam ATRÁS da foto (z-index -1 dentro do `isolation:
+     isolate`), então nunca cobrem a imagem enquanto ela desenha;
+   - quando a mídia termina de carregar, o SkeletonWatcher.tsx marca
+     data-sk-done e os dois pseudo-elementos deixam de existir (a animação
+     morre de vez, nada fica rodando escondido);
+   - com Animações Reduzidas/Nenhuma ou "reduzir movimento" do sistema:
+     fica só o bloco, sem brilho.
+   --sk-base / --sk-shine trocam as cores (padrão: a cor do texto bem
+   fraquinha — funciona no tema escuro, no claro e em cada faixa de cor).
+   Isso cobre fotos que carregam DEPOIS (rolando a página); o carregamento
+   inicial é coberto pelo skeleton da página inteira, mais abaixo. */
+@layer components {
+  .sk {
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sk::before,
+  .sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .sk::before {
+    background: var(--sk-base, color-mix(in oklab, var(--foreground) 7%, transparent));
+  }
+  .sk::after {
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      var(--sk-shine, color-mix(in oklab, var(--foreground) 13%, transparent)) 50%,
+      transparent 80%
+    );
+    transform: translateX(-100%);
+  }
+  /* brilho só enquanto o bloco está na tela (SkeletonWatcher marca
+     data-sk-in) — fora da tela fica só o bloco parado */
+  .sk[data-sk-in]::after {
+    animation: sk-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) 0.15s infinite;
+  }
+  .sk[data-sk-done]::before,
+  .sk[data-sk-done]::after {
+    content: none;
+  }
+}
+
+@keyframes sk-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.motion-none .sk::after,
+.motion-reduced .sk::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk::after {
+    animation: none;
+  }
+}
+
+/* ---- Skeleton da página inteira (primeiro carregamento) -----------------
+   Enquanto o <html> tem `sk-loading` (posta/tirada pelo script de
+   src/lib/page-skeleton.ts), TODO o conteúdo vira skeleton — sem mexer em
+   nenhum componente e sem mudar o layout (nada muda de tamanho/lugar, então
+   não tem "pulo" quando o conteúdo aparece):
+   - textos: a cor some e cada linha vira uma barra do tamanho do próprio
+     texto (um sublinhado grosso puxado pra cima da linha — por isso as
+     barras acompanham a largura real de cada linha);
+   - botões, pílulas e ícones-botão: viram blocos lisos no mesmo formato;
+   - imagens: o arquivo some e fica um bloco do tamanho da imagem;
+   - ícones, desenhos, canvas, vídeo e mapa: ficam escondidos;
+   - UM brilho só, na tela toda (::after do <html>), animando só
+     `transform` — uma camada na GPU, em vez de uma animação por elemento.
+   Barras e blocos usam a cor do texto bem fraquinha misturada ao fundo de
+   cada faixa, então funciona no escuro, no claro e em cada tier. */
+html.sk-loading body * {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: var(
+    --sk-line,
+    color-mix(in oklab, var(--foreground) 20%, var(--background))
+  ) !important;
+  text-decoration-thickness: 0.72em !important;
+  text-underline-offset: -0.62em !important;
+  text-decoration-skip-ink: none !important;
+  caret-color: transparent !important;
+}
+
+/* botões/links com cara de botão (fundo, borda ou anel): bloco liso */
+html.sk-loading :is(a, button, [role="button"]):is(
+    [class*="bg-"],
+    [class*="border"],
+    [class*="ring-"],
+    [class*="rounded-full"]
+  ) {
+  background: var(
+    --sk-block,
+    color-mix(in oklab, var(--foreground) 15%, var(--background))
+  ) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+html.sk-loading
+  :is(a, button, [role="button"]):is(
+    [class*="bg-"],
+    [class*="border"],
+    [class*="ring-"],
+    [class*="rounded-full"]
+  ),
+html.sk-loading
+  :is(a, button, [role="button"]):is(
+    [class*="bg-"],
+    [class*="border"],
+    [class*="ring-"],
+    [class*="rounded-full"]
+  )
+  * {
+  text-decoration-line: none !important;
+}
+
+/* imagens: o arquivo sai de vista (object-position lá fora) e o próprio
+   <img> vira o bloco — mesmo tamanho, nada se mexe */
+html.sk-loading body img {
+  object-position: -99999px -99999px !important;
+  background: var(
+    --sk-block,
+    color-mix(in oklab, var(--foreground) 15%, var(--background))
+  ) !important;
+  filter: none !important;
+}
+
+html.sk-loading body :is(svg, canvas, video, iframe),
+html.sk-loading .natal-tape {
+  visibility: hidden !important;
+}
+
+/* a vitrine de Natal (WebGL) vira silhueta dos cards: mesmo formato, cor de
+   skeleton — em vez de sumir e deixar um buraco verde */
+html.sk-loading #ofertas canvas {
+  visibility: visible !important;
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.13;
+}
+
+/* entradas animadas: o skeleton aparece NA HORA e com força total.
+   Sem isso ele herdava o fade/deslize de entrada de cada bloco (com atrasos
+   escalonados de até ~0,7s) e, abaixo da dobra, ficava invisível até o JS
+   detectar a seção na tela (`reveal-wait` = bloco esperando pra entrar) —
+   por isso só o header (que não tem entrada) aparecia rápido.
+   Quando o skeleton sai, a animação de entrada roda do zero, agora com o
+   conteúdo de verdade. */
+html.sk-loading :is(.reveal-left, .reveal-wait) {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* vitrine de Natal (fundo verde): barras/blocos brancos translúcidos */
+html.sk-loading #ofertas {
+  --sk-line: rgb(255 255 255 / 0.2);
+  --sk-block: rgb(255 255 255 / 0.15);
+}
+
+/* o brilho por imagem (.sk) não precisa rodar junto com o da página */
+html.sk-loading .sk::after {
+  animation: none !important;
+}
+
+/* o brilho único da página */
+html.sk-loading::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.09) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: sk-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+html.light.sk-loading::after {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.3) 50%,
+    transparent 70%
+  );
+}
+html.motion-none.sk-loading::after,
+html.motion-reduced.sk-loading::after {
+  animation: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.sk-loading::after {
+    animation: none;
+    opacity: 0;
+  }
 }

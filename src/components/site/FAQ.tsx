@@ -75,7 +75,7 @@ export function FAQ() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 lg:px-14 md:py-24">
         <div className="mx-auto max-w-2xl text-veil text-center">
           <div
-            className={`flex items-center justify-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`flex items-center justify-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "0ms" }}
           >
             <span
@@ -89,13 +89,13 @@ export function FAQ() {
             <span className="eyebrow">{t("eyebrow")}</span>
           </div>
           <h2
-            className={`display mt-4 text-3xl text-foreground md:text-5xl ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display mt-4 text-3xl text-foreground md:text-5xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("title")}
           </h2>
           <p
-            className={`mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "140ms" }}
           >
             {t("subtitle")}
@@ -106,7 +106,7 @@ export function FAQ() {
             linha horizontal rolável no mobile) + perguntas em acordeão */}
         <div
           className={`mx-auto mt-9 max-w-5xl overflow-hidden rounded-2xl border border-border bg-surface md:flex ${
-            visible ? "reveal-left" : "opacity-0"
+            visible ? "reveal-left" : "reveal-wait opacity-0"
           }`}
           style={{ animationDelay: "200ms" }}
         >
@@ -170,7 +170,7 @@ export function FAQ() {
         </div>
 
         <div
-          className={`mt-8 flex justify-center ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-8 flex justify-center ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "260ms" }}
         >
           <a

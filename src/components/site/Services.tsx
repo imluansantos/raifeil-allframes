@@ -3,11 +3,15 @@ import { useTranslation } from "react-i18next";
 import { SERVICE_PAGES } from "@/data/servicePages";
 import { SectionFade } from "@/components/site/SectionFade";
 import { TiltCard } from "@/components/unlumen-ui/tilt-card";
+import { isNatalActive } from "@/lib/natal";
+import { SnowCap } from "@/components/site/natal/SnowCap";
 
 export function Services() {
   const { t } = useTranslation("services");
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  // Campanha de Natal: neve acumulada no topo de cada card (src/lib/natal.ts).
+  const natalOn = isNatalActive();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -36,18 +40,18 @@ export function Services() {
           Equipe), a partir daqui é "o que fazemos". */}
       <div className="mx-auto max-w-[1600px] px-6 pt-16 pb-16 lg:px-14 md:pt-24 md:pb-20">
         <div className="max-w-xl text-veil">
-          <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}>
+          <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}>
             <span className="h-3 w-px origin-top bg-foreground" aria-hidden />
             <span className="eyebrow">{t("eyebrow")}</span>
           </div>
           <h2
-            className={`display mt-4 max-w-[16ch] text-3xl md:text-5xl ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`display mt-4 max-w-[16ch] text-3xl md:text-5xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             {t("title")}
           </h2>
           <p
-            className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "140ms" }}
           >
             {t("subtitle")}
@@ -63,7 +67,7 @@ export function Services() {
           {SERVICE_PAGES.map((service, i) => (
             <div
               key={service.slug}
-              className={visible ? "reveal-left" : "opacity-0"}
+              className={visible ? "reveal-left" : "reveal-wait opacity-0"}
               style={{ animationDelay: `${200 + i * 80}ms` }}
             >
               <TiltCard
@@ -81,6 +85,7 @@ export function Services() {
                 imageAlt=""
                 imagePosition={service.imagePosition}
                 href={service.path}
+                decoration={natalOn ? <SnowCap offset={-i * 90} /> : undefined}
               />
             </div>
           ))}

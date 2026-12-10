@@ -12,7 +12,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useTheme } from "@/hooks/use-theme";
+import { THEME_LOCKED, useTheme } from "@/hooks/use-theme";
 import { useAnimationLevel, type AnimationLevel } from "@/hooks/use-animation-level";
 import { useCursor, CURSOR_OPTIONS } from "@/hooks/use-cursor";
 import { CookieConsentFields } from "@/components/site/CookieConsentFields";
@@ -39,6 +39,11 @@ const SECTIONS: { key: SectionKey; icon: ReactNode }[] = [
   { key: "cursor", icon: <MousePointer2 className="size-4" aria-hidden /> },
 ];
 
+// tema claro desligado durante a campanha de Natal (use-theme.ts): a aba
+// "Tema" some e o painel abre direto na próxima
+const VISIBLE_SECTIONS = THEME_LOCKED ? SECTIONS.filter((s) => s.key !== "tema") : SECTIONS;
+const FIRST_SECTION: SectionKey = VISIBLE_SECTIONS[0]!.key;
+
 // Painel de Configurações, aberto pela engrenagem no Header — modal
 // centralizado com sidebar de categorias à esquerda + conteúdo à direita,
 // no mesmo layout de "Configurações" do Claude (pedido explícito): lista
@@ -51,13 +56,13 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
   const { theme, toggle: toggleTheme } = useTheme();
   const { level, setLevel } = useAnimationLevel();
   const { cursor, setCursor } = useCursor();
-  const [active, setActive] = useState<SectionKey>("tema");
+  const [active, setActive] = useState<SectionKey>(FIRST_SECTION);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   // volta pra primeira seção toda vez que o painel reabre
   useEffect(() => {
-    if (open) setActive("tema");
+    if (open) setActive(FIRST_SECTION);
   }, [open]);
 
   // Esc fecha, trava o scroll da página por trás, prende o foco (Tab/
@@ -135,7 +140,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
                 </span>
 
                 <nav className="flex flex-col gap-0.5">
-                  {SECTIONS.map((s) => (
+                  {VISIBLE_SECTIONS.map((s) => (
                     <button
                       key={s.key}
                       type="button"
@@ -177,7 +182,7 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
 
                 {/* abas horizontais — só no mobile, onde a sidebar vira isso */}
                 <div className="flex gap-1.5 overflow-x-auto border-b border-border px-4 py-2.5 sm:hidden">
-                  {SECTIONS.map((s) => (
+                  {VISIBLE_SECTIONS.map((s) => (
                     <button
                       key={s.key}
                       type="button"

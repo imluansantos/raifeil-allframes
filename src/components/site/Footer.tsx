@@ -16,6 +16,7 @@ import {
 import { SiteTexture } from "@/components/site/SiteTexture";
 import { SectionFade } from "@/components/site/SectionFade";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { THEME_LOCKED } from "@/hooks/use-theme";
 import { scrollToSection } from "@/lib/scrollToSection";
 import logo from "@/assets/logo.webp";
 
@@ -118,7 +119,7 @@ export function Footer({ noTopBorder = false }: { noTopBorder?: boolean }) {
         <div className="text-veil grid gap-14 md:grid-cols-12 md:gap-8">
           {/* newsletter */}
           <div
-            className={`md:col-span-5 lg:col-span-4 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`md:col-span-5 lg:col-span-4 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           >
             <Link
               to="/"
@@ -209,7 +210,7 @@ export function Footer({ noTopBorder = false }: { noTopBorder?: boolean }) {
           {/* navegação — mesma lista usada no Header, pra nunca ficar
               fora de sincronia com os anchors reais do site */}
           <div
-            className={`md:col-span-3 lg:col-span-2 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`md:col-span-3 lg:col-span-2 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "80ms" }}
           >
             <h3 className="eyebrow">{t("navHeading")}</h3>
@@ -236,7 +237,7 @@ export function Footer({ noTopBorder = false }: { noTopBorder?: boolean }) {
 
           {/* contato */}
           <div
-            className={`md:col-span-2 lg:col-span-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`md:col-span-2 lg:col-span-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "140ms" }}
           >
             <h3 className="eyebrow">{t("contactHeading")}</h3>
@@ -262,7 +263,7 @@ export function Footer({ noTopBorder = false }: { noTopBorder?: boolean }) {
           {/* redes sociais + alternância dark/light — igual à referência,
               o toggle vive junto dos ícones, na mesma coluna */}
           <div
-            className={`md:col-span-2 lg:col-span-3 ${visible ? "reveal-left" : "opacity-0"}`}
+            className={`md:col-span-2 lg:col-span-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
             style={{ animationDelay: "200ms" }}
           >
             <h3 className="eyebrow">{t("socialHeading")}</h3>
@@ -305,14 +306,17 @@ export function Footer({ noTopBorder = false }: { noTopBorder?: boolean }) {
               </a>
             </div>
 
-            <div className="mt-5">
-              <ThemeToggle />
-            </div>
+            {/* tema claro desligado durante a campanha de Natal (use-theme.ts) */}
+            {!THEME_LOCKED && (
+              <div className="mt-5">
+                <ThemeToggle />
+              </div>
+            )}
           </div>
         </div>
 
         <div
-          className={`relative mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-7 text-center md:flex-row md:text-left ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`relative mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-7 text-center md:flex-row md:text-left ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "260ms" }}
         >
           <span className="flex flex-wrap items-center justify-center gap-x-1.5 text-[11px] tracking-wide text-muted-foreground/70 md:justify-start">

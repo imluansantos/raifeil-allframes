@@ -1,8 +1,8 @@
 export const WHATSAPP_NUMBER = "5554997111393";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const PHONE_DISPLAY = "(54) 99711-1393";
-export const INSTAGRAM = "@allframestechnology";
-export const INSTAGRAM_URL = "https://instagram.com/allframestechnology";
+export const INSTAGRAM = "@allframestech";
+export const INSTAGRAM_URL = "https://instagram.com/allframestech";
 export const TIKTOK_URL = "https://www.tiktok.com/@allframes";
 export const YOUTUBE_URL = "https://www.youtube.com/@allframestechnology";
 export const ADDRESS = "Rua Marechal Floriano, 205, Centro, Bento Gonçalves/RS";

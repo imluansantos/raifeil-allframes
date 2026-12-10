@@ -37,18 +37,18 @@ export function ProjectsSection() {
       <SectionFade side="bottom" />
       <div className="mx-auto max-w-[1600px] px-6 py-16 lg:px-14 md:py-20">
       <div className="max-w-xl text-veil">
-        <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "opacity-0"}`}>
+        <div className={`flex items-center gap-3 ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}>
           <span className="h-3 w-px origin-top bg-foreground" aria-hidden />
           <span className="eyebrow">{t("eyebrow")}</span>
         </div>
         <h2
-          className={`display mt-4 max-w-[16ch] text-3xl md:text-5xl ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`display mt-4 max-w-[16ch] text-3xl md:text-5xl ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "60ms" }}
         >
           {t("title")}
         </h2>
         <p
-          className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "opacity-0"}`}
+          className={`mt-4 max-w-md text-[14px] leading-relaxed text-muted-foreground ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
           style={{ animationDelay: "120ms" }}
         >
           {t("subtitle")}
@@ -77,7 +77,7 @@ export function ProjectsSection() {
 
       {/* CTA — transição pro portfólio completo */}
       <div
-        className={`mt-10 flex flex-col items-start justify-between gap-6 pt-8 sm:flex-row sm:items-center ${visible ? "reveal-left" : "opacity-0"}`}
+        className={`mt-10 flex flex-col items-start justify-between gap-6 pt-8 sm:flex-row sm:items-center ${visible ? "reveal-left" : "reveal-wait opacity-0"}`}
         style={{ animationDelay: "380ms" }}
       >
         <p className="max-w-sm text-[13px] leading-relaxed text-muted-foreground">
