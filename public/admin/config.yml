@@ -155,17 +155,6 @@ collections:
               - { label: "Subtítulo", name: "subtitle", widget: "text" }
               - { label: "Botão principal", name: "ctaPrimary", widget: "string" }
               - { label: "Selo abaixo dos botões", name: "trustBadge", widget: "string" }
-          - label: "Aviso dos cursores de Natal (canto inferior esquerdo, 1ª visita, só no computador)"
-            name: "cursorPromo"
-            widget: "object"
-            fields:
-              - { label: "Linha de cima (pequena)", name: "eyebrow", widget: "string" }
-              - { label: "Título", name: "title", widget: "string" }
-              - { label: "Texto", name: "text", widget: "text" }
-              - { label: "Botão do gorro", name: "santahat", widget: "string" }
-              - { label: "Botão da bengala", name: "candycane", widget: "string" }
-              - { label: "Mensagem depois de escolher", name: "done", widget: "text" }
-              - { label: "Botão fechar (leitor de tela)", name: "close", widget: "string" }
 
       - name: "header"
         label: "Cabeçalho (menu no topo)"

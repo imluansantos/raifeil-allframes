@@ -24,17 +24,19 @@ export function FloatingWhatsApp() {
 
   return (
     <>
-      {/* Instagram — um pouco menor, empilhado logo acima do WhatsApp e
-          centralizado com ele (mesmo eixo vertical: 56px do WhatsApp vs
-          44px deste → 6px a mais de margem à direita). Cores do gradiente
-          oficial do Instagram. */}
+      {/* Instagram — um pouco menor que o WhatsApp. No celular fica AO LADO
+          (à esquerda) do WhatsApp, centralizado na altura dele (56px vs
+          44px → 6px a mais embaixo); 20 + 56 + 10 de espaço = 86px da
+          direita. Do tablet pra cima (md) volta a ficar empilhado em cima
+          dele, no mesmo eixo vertical. Cores do gradiente oficial do
+          Instagram. */}
       <a
         href={INSTAGRAM_URL}
         target="_blank"
         rel="noreferrer"
         aria-label={`Instagram ${INSTAGRAM}`}
         title={`Instagram ${INSTAGRAM}`}
-        className="fixed right-[26px] bottom-[86px] z-[60] flex size-11 items-center justify-center rounded-full text-white shadow-[0_10px_28px_-8px] shadow-black/50 transition-transform duration-300 hover:scale-[1.08] active:scale-95 md:right-[30px] md:bottom-[92px]"
+        className="fixed right-[86px] bottom-[26px] z-[60] flex size-11 items-center justify-center rounded-full text-white shadow-[0_10px_28px_-8px] shadow-black/50 transition-transform duration-300 hover:scale-[1.08] active:scale-95 md:right-[30px] md:bottom-[92px]"
         style={{
           background:
             "radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%)",

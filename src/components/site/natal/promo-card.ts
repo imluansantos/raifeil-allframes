@@ -116,21 +116,23 @@ export function renderPromoCard(
   // A foto ocupa o topo do card (largura toda); os textos ficam embaixo.
   const L = compact
     ? {
-        studioH: 300,
+        // celular: foto um pouco mais baixa pra sobrar respiro entre ela e
+        // o nome (antes o texto ficava quase colado na imagem)
+        studioH: 276,
         badgeFont: 26,
         badgeH: 42,
         showCategory: false,
-        nameFont: 29,
-        nameLH: 33,
-        nameY: 340,
+        nameFont: 27,
+        nameLH: 31,
+        nameY: 334,
         showFrom: false,
-        oldFont: 27,
-        oldY: 410,
-        priceFont: 50,
-        priceY: 460,
+        oldFont: 25,
+        oldY: 404,
+        priceFont: 46,
+        priceY: 452,
         showInstallments: false,
-        saveFont: 21,
-        saveY: 494,
+        saveFont: 20,
+        saveY: 486,
       }
     : {
         studioH: 330,

@@ -6,6 +6,7 @@ import { NAV, INSTAGRAM, INSTAGRAM_URL, ADDRESS } from "@/data/site";
 import { scrollToSection } from "@/lib/scrollToSection";
 import { isNatalActive, natalWhatsappUrl } from "@/lib/natal";
 import { ChristmasBar } from "@/components/site/natal/ChristmasBar";
+import { NatalHintDot, useNatalCursorHint } from "@/components/site/natal/NatalCursorPromo";
 import logo from "@/assets/logo.webp";
 
 // SettingsPanel carregado sob demanda (React.lazy), não mais com import
@@ -40,6 +41,7 @@ export function Header() {
   const [overHero, setOverHero] = useState(true);
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const cursorHint = useNatalCursorHint();
   // true assim que a engrenagem é clicada pela PRIMEIRA vez — depois disso
   // o componente lazy fica montado pra sempre (precisa continuar montado
   // mesmo com settingsOpen=false, porque a própria SettingsPanel usa
@@ -224,9 +226,11 @@ export function Header() {
               setSettingsOpen(true);
             }}
             aria-label={t("openSettings")}
-            className="flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
+            className="relative flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
           >
             <Settings className="size-4.5" />
+            {/* novidade de Natal (cursores) — some ao abrir a aba Cursor */}
+            {cursorHint && <NatalHintDot className="top-2 right-2" />}
           </button>
 
           <button

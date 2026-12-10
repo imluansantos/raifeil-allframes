@@ -16,6 +16,11 @@ import { THEME_LOCKED, useTheme } from "@/hooks/use-theme";
 import { useAnimationLevel, type AnimationLevel } from "@/hooks/use-animation-level";
 import { useCursor, CURSOR_OPTIONS } from "@/hooks/use-cursor";
 import { CookieConsentFields } from "@/components/site/CookieConsentFields";
+import {
+  NatalHintDot,
+  dismissNatalCursorHint,
+  useNatalCursorHint,
+} from "@/components/site/natal/NatalCursorPromo";
 
 // Só os valores aqui — label e description vêm traduzidos de settings.json
 // (chave "animations.<value>.label"/".description"), lidos no componente via
@@ -57,6 +62,11 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
   const { level, setLevel } = useAnimationLevel();
   const { cursor, setCursor } = useCursor();
   const [active, setActive] = useState<SectionKey>(FIRST_SECTION);
+  // novidade de Natal: bolinha na aba Cursor até a pessoa abrir essa aba
+  const cursorHint = useNatalCursorHint();
+  useEffect(() => {
+    if (open && active === "cursor") dismissNatalCursorHint();
+  }, [open, active]);
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -154,6 +164,9 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
                     >
                       {s.icon}
                       {t(`sections.${s.key}`)}
+                      {s.key === "cursor" && cursorHint && (
+                        <NatalHintDot className="relative ml-auto" />
+                      )}
                     </button>
                   ))}
                 </nav>
@@ -195,6 +208,9 @@ export function SettingsPanel({ open, onClose }: { open: boolean; onClose: () =>
                     >
                       {s.icon}
                       {t(`sections.${s.key}`)}
+                      {s.key === "cursor" && cursorHint && (
+                        <NatalHintDot className="relative ml-auto" />
+                      )}
                     </button>
                   ))}
                 </div>

@@ -1131,26 +1131,45 @@ html.sk-loading .natal-snow {
   animation: natalSparkle 3.2s ease-in-out infinite;
 }
 
-/* aviso "Novidade de Natal" (NatalCursorPromo.tsx): sobe de leve ao aparecer */
-@keyframes natalPromoIn {
-  from {
+/* bolinha de "novidade" (NatalCursorPromo.tsx): engrenagem do Header e aba
+   Cursor das Configurações. O pulso em volta é só transform/opacity. */
+/* base na camada "components": utilitários do Tailwind (relative, top-2…)
+   conseguem sobrescrever a posição onde ela é usada */
+@layer components {
+  .natal-hint-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    background: #e0242b;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 0.55);
+  }
+}
+.natal-hint-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: natalHintPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes natalHintPing {
+  75%,
+  100% {
+    transform: scale(2.4);
     opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
-.natal-promo-in {
-  animation: natalPromoIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.motion-reduced .natal-promo-in {
+.motion-none .natal-hint-dot::after,
+.motion-reduced .natal-hint-dot::after {
   animation: none;
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .natal-promo-in {
+  .natal-hint-dot::after {
     animation: none;
+    opacity: 0;
   }
 }
 @keyframes natalCardIn {

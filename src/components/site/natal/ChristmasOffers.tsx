@@ -155,7 +155,9 @@ export function ChristmasOffers() {
         Promise.all(products.map((p) => photo(p.image))),
       ]);
       if (!alive) return;
-      const scale = compact ? 1 : 1.25;
+      // textura dos cards: 1.35x no celular (o card ocupa ~180px de largura
+      // numa tela 2.5–3x ≈ 450–540px reais) e 1.25x no desktop
+      const scale = compact ? 1.35 : 1.25;
       // presentes a cada carregamento, só com animações ligadas
       const gifts =
         !document.documentElement.classList.contains("motion-none") &&
@@ -172,7 +174,8 @@ export function ChristmasOffers() {
         built.push({
           key: p.id,
           source: renderPromoCard(p, images[i] ?? null, scale, compact),
-          ...(gifts ? { cover: renderGiftCover(i, scale) } : {}),
+          // embrulho: desenho simples, 1x basta no celular (economiza memória)
+          ...(gifts ? { cover: renderGiftCover(i, compact ? 1 : scale) } : {}),
           label: `${p.name} — de ${formatBRL(p.oldPrice)} por ${formatBRL(p.price)}`,
         });
         if (performance.now() - slice > 10) {
@@ -268,13 +271,16 @@ export function ChristmasOffers() {
                 items={items}
                 itemAspect={CARD_ASPECT}
                 visibleCards={isMobile ? 1.95 : 5.2}
-                bend={isMobile ? 1.2 : 1.7}
-                gap={0.07}
+                // celular: cards retos e alinhados (sem curva); desktop: em arco
+                bend={isMobile ? 0 : 1.7}
+                gap={isMobile ? 0.13 : 0.07}
                 borderRadius={0.055}
                 autoScroll={autoScroll}
                 scrollLink={level === "none" ? 0 : isMobile ? 0.5 : 0.8}
                 intro={level !== "none"}
-                maxDpr={isMobile ? 1.5 : 2}
+                // celular: tela 2–3x — renderizar a 1.5x deixava foto e texto
+                // borrados (o navegador esticava a imagem)
+                maxDpr={isMobile ? 2.5 : 2}
                 fadeEdges={isMobile ? 0.05 : 0.08}
                 shadow={0.35}
                 ringColor="#e9d48f"

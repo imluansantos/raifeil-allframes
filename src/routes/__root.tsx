@@ -19,7 +19,6 @@ import { Header } from "@/components/site/Header";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { DevSignature } from "@/components/site/DevSignature";
 import { Snowfall } from "@/components/site/natal/Snowfall";
-import { NatalCursorPromo } from "@/components/site/natal/NatalCursorPromo";
 import { SkeletonWatcher } from "@/components/site/SkeletonWatcher";
 import { PAGE_SKELETON_SCRIPT } from "@/lib/page-skeleton";
 import { isNatalActive } from "@/lib/natal";
@@ -183,7 +182,6 @@ function RootShell({ children }: { children: ReactNode }) {
         {children}
         {/* neve caindo no site todo durante a campanha de Natal */}
         {isNatalActive() && <Snowfall />}
-        {isNatalActive() && <NatalCursorPromo />}
         <FloatingWhatsApp />
         <DevSignature />
         <SkeletonWatcher />

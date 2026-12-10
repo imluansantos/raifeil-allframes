@@ -211,14 +211,5 @@
   "tapes": {
     "front": "Ofertas de Natal",
     "back": "Natal All Frames"
-  },
-  "cursorPromo": {
-    "eyebrow": "Novidade de Natal",
-    "title": "Cursores de Natal no site",
-    "text": "Troque a setinha por um gorro de Papai Noel ou uma bengala doce. Passe o mouse pra ver.",
-    "santahat": "Gorro",
-    "candycane": "Bengala",
-    "done": "Pronto! Dá pra trocar ou voltar ao normal em Configurações.",
-    "close": "Fechar"
   }
 }
